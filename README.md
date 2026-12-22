@@ -9,7 +9,7 @@
 
 <p align="center"><em>Network diagrams, and only network diagrams, with connectors that flow.</em></p>
 
-<p align="center"><strong>Version 1.1.1</strong> · React + TypeScript · Single offline HTML file · GPL-3.0</p>
+<p align="center"><strong>Version 1.1.2</strong> · React + TypeScript · Single offline HTML file · GPL-3.0</p>
 
 <p align="center">
   <a href="#screenshots">Screenshots</a> ·

@@ -2,6 +2,11 @@
 
 All notable changes to Patchbay. Versions follow [Semantic Versioning](https://semver.org).
 
+## [1.1.2] - 2026-12-22
+
+### Fixed
+- `npm run build:site` failed on Windows at its last step, leaving the single-file download out of the site build.
+
 ## [1.1.1] - 2026-12-22
 
 ### Added
