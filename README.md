@@ -75,7 +75,6 @@ Not yet: server faceplates (a rear view), a title block for paper pages, the iPa
 |---|---|
 | [User guide](docs/user-guide.md) | Every tool, key and feature |
 | [Development](docs/development.md) | How it looks and works, build and test |
-| [Hosting](docs/deploy.md) | Run your own online copy |
 | [Changelog](CHANGELOG.md) | What changed in each version |
 
 ---
