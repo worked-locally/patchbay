@@ -2,6 +2,12 @@
 
 All notable changes to Patchbay. Versions follow [Semantic Versioning](https://semver.org).
 
+## [1.1.0] - 2026-12-22
+
+### Added
+- Welcome box on first open, with "Start tutorial" or "Skip and let me explore".
+- Six hands-on lessons that light up what to click and move on when you do it. They run on a practice page, so your own project is untouched. Replay them from Help.
+
 ## [1.0.0] - 2026-12-22
 
 ### Added

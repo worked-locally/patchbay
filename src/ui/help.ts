@@ -13,6 +13,13 @@ export const COMMON = ['Zones for sites, buildings and closets', 'Connect many d
 
 export const ARTICLES: Article[] = [
   {
+    id: 'tutorials', title: 'Tutorials', keywords: 'tutorial walkthrough guide learn lesson first time welcome start',
+    body: [
+      'Six short lessons you learn by doing: build a network, cable it, switch views, tunnel two routers, zones and Tidy, and present.',
+      'Open them from the Tutorials button at the top of Help. Lessons run on a practice page; your own project is left as it was, and Exit brings it back.',
+    ],
+  },
+  {
     id: 'devices', title: 'Add devices', keywords: 'library drawer palette drag drop router switch firewall ap server phone printer camera node icon',
     body: [
       'Open the device library with {key:device} or the + button on the left toolbar. Devices are grouped into Network, Compute and End devices. Drag one onto the canvas, or click it to drop it in the middle of the view; each click stacks the next one underneath. The library stays open so you can keep adding.',

@@ -3,6 +3,7 @@ import { useStore } from '../store';
 import { ARTICLES, COMMON, SHORTCUT_ORDER, SHORTCUTS_ARTICLE, searchHelp, type Article } from '../ui/help';
 import { ACTION_LABELS, KEYS, Kbd, tip, type Action } from '../ui/shortcuts';
 import { Icon } from './Chrome';
+import { useTour } from '../ui/tutorial';
 
 /** Render a paragraph, turning {key:action} into a keycap. */
 function Para({ text }: { text: string }) {
@@ -46,6 +47,7 @@ export function HelpPanel() {
         <input ref={input} value={q} placeholder="Search help, e.g. bundle, VLAN, export" aria-label="Search help" onChange={(e) => { setQ(e.target.value); setOpenId(null); }} />
       </div>
       <div className="help-list">
+        {!q.trim() && <button className="btn solid help-tour" onClick={() => useTour.getState().menu()}>Tutorials: learn by doing</button>}
         {!q.trim() && <div className="help-kicker">Common searches</div>}
         {q.trim() && !list.length && <p className="muted small">Nothing matches "{q}". Try fewer words, like "loom" or "export".</p>}
         {list.map((a) => (

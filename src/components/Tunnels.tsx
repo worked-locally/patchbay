@@ -29,7 +29,7 @@ export function TunnelMaker({ ids }: { ids: string[] }) {
       {t === 'hub' && <Field label="Hub"><select value={hub} onChange={(e) => setHub(e.target.value)}>{devs.map((x) => <option key={x.id} value={x.id}>{x.hostname || 'Unnamed'}</option>)}</select></Field>}
       <div className="maker-row">
         <button className="btn ghost" onClick={() => s.setTunnelMaker(false)}>Cancel</button>
-        <button className="btn solid" onClick={() => { localStorage.setItem('patchbay-tunnel-type', type); s.createOverlay(devs.map((x) => x.id), type, t, hub); }}>Create {plural(n)}</button>
+        <button className="btn solid" data-tour="tunnel-create" onClick={() => { localStorage.setItem('patchbay-tunnel-type', type); s.createOverlay(devs.map((x) => x.id), type, t, hub); }}>Create {plural(n)}</button>
       </div>
     </div>
   );

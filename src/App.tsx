@@ -24,6 +24,8 @@ import { connect, setConnectSay } from './ui/connect';
 import { tidyUp } from './ui/tidy';
 import { applyCursors } from './ui/cursors';
 import { lockedSet } from './model/items';
+import { Tutorial } from './components/Tutorial';
+import { useTour } from './ui/tutorial';
 
 /** Past this many devices on a page, performance mode is offered. */
 const PERF_AT = 150;
@@ -31,6 +33,7 @@ const CHEVRON = '<path d="m7 10 5 5 5-5"/>';
 
 export default function App() {
   const s = useStore();
+  const practising = useTour((t) => t.practising);
   const svgRef = useRef<SVGSVGElement>(null);
   const [toast, setToast] = useState<string | null>(null);
   const [exportBg, setExportBg] = useState(true);
@@ -43,27 +46,31 @@ export default function App() {
 
   // Restore the autosaved project, or show the sample on first run.
   useEffect(() => {
-    restore().then((p) => useStore.getState().loadProject(p ?? projectOf(sampleDiagram())));
+    restore().then((p) => { useStore.getState().loadProject(p ?? projectOf(sampleDiagram())); useTour.getState().welcome(); });
   }, []);
 
   // Autosave a moment after each change.
   useEffect(() => {
-    if (s.presenting) return;  // page views are borrowed while presenting
+    if (s.presenting || practising) return;  // page views are borrowed while presenting, and lessons use a throwaway page
     const id = window.setTimeout(() => { autosave(useStore.getState().project()).catch(() => undefined); }, 400);
     return () => window.clearTimeout(id);
-  }, [s.diagram, s.pages, s.pageId, s.viewport, s.presenting]);
+  }, [s.diagram, s.pages, s.pageId, s.viewport, s.presenting, practising]);
 
   useEffect(() => { localStorage.setItem('patchbay-theme', s.theme); document.documentElement.dataset.theme = s.theme; applyCursors(s.theme); }, [s.theme]);
 
+  const busy = () => { if (!useTour.getState().practising) return false; say('Exit the tutorial first. Your own work is waiting.'); return true; };
   const save = async (as = false) => {
+    if (busy()) return;
     try { const n = await saveProject(useStore.getState().project(), as); if (n) { s.markSaved(); say(`Saved ${n}`); } }
     catch (e) { say((e as Error).message); }
   };
   const open = async () => {
+    if (busy()) return;
     try { const p = await openProject(() => !useStore.getState().dirty || confirm('Open this file? Changes you have not saved to a file will be lost.')); if (p) { s.loadProject(p); say(`Opened ${p.name}`); } }
     catch (e) { say((e as Error).message); }
   };
   const newProject = () => {
+    if (busy()) return;
     if (useStore.getState().dirty && !confirm('Start a new project? Unsaved changes stay only in autosave until you make the next change.')) return;
     forgetHandle();
     s.setDiagram(emptyDiagram());
@@ -85,6 +92,8 @@ export default function App() {
       const on = (k: string) => matches(e, k);
       // Presentation mode has its own keys.
       if (st.presenting) return;
+      const view = useTour.getState().view;
+      if (view === 'welcome' || view === 'list') { if (e.key === 'Escape') useTour.getState().close(); return; }
       if (on(KEYS.present) || (on(KEYS.presentAlt) && !t.closest('input, textarea, select, button, [contenteditable]'))) {
         e.preventDefault(); startPresenting(); return;
       }
@@ -219,11 +228,11 @@ export default function App() {
           <button className="icon-btn" disabled={!s.future.length} onClick={s.redo} {...tip('Redo', KEYS.redo)}><Icon svg='<path d="M13 3.500L16.500 7 13 10.500M16.500 7H8a4.750 4.750 0 0 0 0 9.500h3"/>' size={18} box={20} stroke={1.5} /></button>
         </div>
         <div className="tb-mid">
-          <div className="seg" role="group" aria-label="Lens">
+          <div className="seg" role="group" aria-label="Lens" data-tour="lens">
             <button className={s.lens === 'logical' ? 'on' : ''} onClick={() => s.setLens('logical')} {...tip('Logical view', KEYS.lens)}>Logical</button>
             <button className={s.lens === 'physical' ? 'on' : ''} onClick={() => s.setLens('physical')} {...tip('Physical view', KEYS.lens)}>Physical</button>
           </div>
-          <button className="btn ghost present-btn" onClick={startPresenting} {...tip('Present full screen', KEYS.present)}><Icon svg='<path d="M8 5.5v13l10-6.5z"/>' size={14} stroke={2} />Present</button>
+          <button className="btn ghost present-btn" data-tour="present" onClick={startPresenting} {...tip('Present full screen', KEYS.present)}><Icon svg='<path d="M8 5.5v13l10-6.5z"/>' size={14} stroke={2} />Present</button>
         </div>
         <div className="tb-right">
           <span className="grow" />
@@ -257,6 +266,7 @@ export default function App() {
       <SearchPalette />
       <KeyFlash />
       <Tooltip />
+      <Tutorial />
       {s.presenting && <Present />}
     </div>
   );

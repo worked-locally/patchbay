@@ -163,7 +163,7 @@ function LinkProps({ link }: { link: Link }) {
         </>
       ) : (
         <Field label={link.mode === 'access' ? 'VLAN' : 'VLANs'}>
-          <div className="chips">
+          <div className="chips" data-tour="vlans">
             {d.vlans.map((v) => (
               <button key={v.id} className={'chip' + (link.vlans.includes(v.id) ? ' on' : '')} onClick={() => toggleVlan(v.id)}>
                 <span className="dot" style={{ background: v.color }} />{v.id} {v.name}
@@ -551,7 +551,7 @@ function PropsCard({ onSay }: { onSay?: (t: string) => void }) {
       {(dev || many || item) && (
         <div className="actions">
           {dev && hasFaceplate(dev) && <Action label={dev.kind === 'cloud' ? 'Open handoffs' : 'Open faceplate'} k={KEYS.faceplate} onClick={() => s.setFaceplate(dev.id)} />}
-          {ends.length > 1 && !locked && (s.tunnelMaker ? <TunnelMaker key={ends.map((x) => x.id).join()} ids={ids} /> : <Action label="Create tunnels…" k={KEYS.tunnel} onClick={() => s.setTunnelMaker(true)} />)}
+          {ends.length > 1 && !locked && (s.tunnelMaker ? <TunnelMaker key={ends.map((x) => x.id).join()} ids={ids} /> : <div data-tour="tunnel-start"><Action label="Create tunnels…" k={KEYS.tunnel} onClick={() => s.setTunnelMaker(true)} /></div>)}
           {!s.tunnelMaker && joinable.slice(0, 3).map(({ o, ids: add }) => <Action key={o.id} label={`Add ${add.length === 1 ? '' : add.length + ' '}to ${o.name}`} onClick={() => { const n = s.addSites(o.id, add); onSay?.(`Added ${n} tunnel${n === 1 ? '' : 's'} to ${o.name}`); }} />)}
           {connectLabel && <Action label={connectLabel} k={KEYS.connect} onClick={() => connect()} />}
           {item && !lk.has(item.id) && <Action label={item.type === 'zone' ? 'Rename' : item.type === 'note' ? 'Edit text' : 'Edit caption'} k={KEYS.edit} onClick={() => { s.checkpoint(); s.setEditing(item.id); }} />}

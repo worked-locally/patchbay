@@ -72,12 +72,12 @@ Press **?** inside the app for the same help, searchable.
 - **Present (button beside Logical | Physical, F5 or Ctrl+Enter):** full screen, read-only, pages as slides. Arrows/PgUp/PgDn/Space change page, P switches lens, scroll zooms, drag pans, double-click in a zone flies in, 0 reframes. The toolbar hides until the pointer nears the left edge. X pointer (the starting tool: drag to move, click to spotlight), L laser, red or green (L again swaps), H highlighter (holds 4 s, fades over 2), T path trace (every shortest cabled route between two devices; not a routing lookup). Esc clears the spotlight, then the zoom, then exits.
 - **Samples** in [`samples/`](../samples): `hq-stacks.pby` (three buildings, per-floor closets, stacked switches), `wan-tunnels.pby` (a DMVPN hub-and-spoke, an IPsec mesh and a closet with every faceplate), `network-core.pby` (infrastructure only), `big-campus.pby` (stress test), and three for zones and paper: `acme-multisite.pby` (nested zones on Tabloid and Letter sheets, a folded IDF, a locked branch, a canvas DC page), `branch-kit.pby` (A4 portrait branch with phones, notes and shapes, plus a floor plan) and `zone-stress.pby` (five levels of nesting, folds, a locked closet, a Legal sheet and a Letter sheet that is too small on purpose).
 
-![Physical lens](images/physical.png)
+![Physical lens](images/physical.jpg)
 
-![A switch faceplate](images/module-faceplate.png)
+![A switch faceplate](images/faceplate.jpg)
 
 ## Big pages
 
 Past 150 devices on a page, Patchbay offers performance mode once per project. The switch also lives in the Project panel.
 
-![The performance mode prompt on a 500-device page](performance-mode-prompt.png)
+![The performance mode prompt on a 500-device page](images/performance-mode-prompt.png)

@@ -1,7 +1,7 @@
 {
   "name": "patchbay",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "A lean network topology drawing app with fluid gradient connectors.",
   "type": "module",
   "scripts": {

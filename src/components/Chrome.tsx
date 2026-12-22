@@ -104,14 +104,14 @@ export function Toolbar() {
     <nav className="toolbar panel" aria-label="Tools">
       {TOOL_INFO.filter((x) => x.t !== 'trace' || lens === 'logical').map(({ t, label, key }) => [
         t === 'zone' && <span key="sep" className="tool-sep" aria-hidden="true" />,
-        <button key={t} className={'tool' + (perf ? '' : ' inked') + (tool === t ? ' on' : '')} aria-pressed={tool === t} {...tip(label, key, 'right')}
+        <button key={t} data-tour={`tool-${t}`} className={'tool' + (perf ? '' : ' inked') + (tool === t ? ' on' : '')} aria-pressed={tool === t} {...tip(label, key, 'right')}
           onPointerDown={inkSide} onClick={() => setTool(tool === t && t === 'device' ? 'select' : t)}>
           {!perf && <Ink on={tool === t} />}
           <Icon svg={TOOL_ICONS[t]} box={20} stroke={1.5} />
         </button>,
       ])}
       <span className="tool-sep" aria-hidden="true" />
-      <button className={'tool' + (perf ? '' : ' inked') + (tableOpen ? ' on' : '')} aria-pressed={tableOpen} {...tip('Records', KEYS.table, 'right')}
+      <button data-tour="tool-table" className={'tool' + (perf ? '' : ' inked') + (tableOpen ? ' on' : '')} aria-pressed={tableOpen} {...tip('Records', KEYS.table, 'right')}
         onPointerDown={inkSide} onClick={() => setTableOpen(!tableOpen)}>
         {!perf && <Ink on={tableOpen} />}
         <Icon svg={TABLE_ICON} box={20} stroke={1.5} />
@@ -175,7 +175,7 @@ export function Library() {
             <div className="lib-head">{g.label}</div>
             <div className="lib-grid">
               {g.kinds.map((k) => (
-                <button key={k} className="lib-cell" draggable title={`${ICONS[k].label}: drag onto the canvas, or click to add`}
+                <button key={k} data-tour={`lib-${k}`} className="lib-cell" draggable title={`${ICONS[k].label}: drag onto the canvas, or click to add`}
                   onDragStart={(e) => { e.dataTransfer.setData(DRAG_MIME, k); e.dataTransfer.effectAllowed = 'copy'; }}
                   onClick={() => addCenter(k)}>
                   <Icon svg={ICONS[k].svg} size={28} stroke={2.8} box={56} />
