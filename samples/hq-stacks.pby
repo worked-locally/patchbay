@@ -1,0 +1,996 @@
+{
+ "version": 2,
+ "name": "HQ campus (stacks)",
+ "vlans": [
+  {
+   "id": 10,
+   "name": "Users",
+   "color": "#7FA6DB"
+  },
+  {
+   "id": 20,
+   "name": "Voice",
+   "color": "#A594D6"
+  },
+  {
+   "id": 50,
+   "name": "Guest",
+   "color": "#9CC57E"
+  },
+  {
+   "id": 99,
+   "name": "Mgmt",
+   "color": "#5FB0B4"
+  }
+ ],
+ "background": "dots",
+ "gridSize": 22,
+ "autoBundle": {
+  "on": false,
+  "at": 5
+ },
+ "cableStyle": "orth",
+ "activePage": "page_1",
+ "pages": [
+  {
+   "id": "page_1",
+   "name": "HQ",
+   "devices": [
+    {
+     "id": "isp0",
+     "kind": "cloud",
+     "x": 795,
+     "y": 0,
+     "hostname": "isp-a",
+     "ip": "203.0.113.1"
+    },
+    {
+     "id": "fw0",
+     "kind": "firewall",
+     "x": 795,
+     "y": 150,
+     "hostname": "hq-fw-01",
+     "ip": "10.0.99.2",
+     "ports": {
+      "copper": 8,
+      "sfp": 0,
+      "sfpPlus": 2,
+      "qsfp": 0
+     }
+    },
+    {
+     "id": "isp1",
+     "kind": "cloud",
+     "x": 1115,
+     "y": 0,
+     "hostname": "isp-b",
+     "ip": "198.51.100.1"
+    },
+    {
+     "id": "fw1",
+     "kind": "firewall",
+     "x": 1115,
+     "y": 150,
+     "hostname": "hq-fw-02",
+     "ip": "10.0.99.3",
+     "ports": {
+      "copper": 8,
+      "sfp": 0,
+      "sfpPlus": 2,
+      "qsfp": 0
+     }
+    },
+    {
+     "id": "core",
+     "kind": "l3",
+     "x": 955,
+     "y": 340,
+     "hostname": "hq-core",
+     "ip": "10.0.99.1",
+     "ports": {
+      "copper": 0,
+      "sfp": 0,
+      "sfpPlus": 24,
+      "qsfp": 0,
+      "module": 4
+     },
+     "stack": 2
+    },
+    {
+     "id": "wlc",
+     "kind": "wlc",
+     "x": 1225,
+     "y": 340,
+     "hostname": "hq-wlc-01",
+     "ip": "10.0.99.10",
+     "ports": {
+      "copper": 0,
+      "sfp": 0,
+      "sfpPlus": 2,
+      "qsfp": 0
+     }
+    },
+    {
+     "id": "adist",
+     "kind": "l3",
+     "x": 355,
+     "y": 550,
+     "hostname": "a-dist",
+     "ip": "10.1.99.1",
+     "ports": {
+      "copper": 0,
+      "sfp": 0,
+      "sfpPlus": 24,
+      "qsfp": 0,
+      "module": 4
+     },
+     "stack": 2
+    },
+    {
+     "id": "a1",
+     "kind": "switch",
+     "x": 110,
+     "y": 735,
+     "hostname": "a1-acc",
+     "ip": "10.1.99.11",
+     "ports": {
+      "copper": 48,
+      "sfp": 0,
+      "sfpPlus": 4,
+      "qsfp": 0
+     },
+     "stack": 3
+    },
+    {
+     "id": "a1ap0",
+     "kind": "ap",
+     "x": 75,
+     "y": 860,
+     "hostname": "a1-ap1",
+     "ip": "10.1.99.31",
+     "label": {
+      "slot": "bottom"
+     }
+    },
+    {
+     "id": "a1ap1",
+     "kind": "ap",
+     "x": 195,
+     "y": 860,
+     "hostname": "a1-ap2",
+     "ip": "10.1.99.32",
+     "label": {
+      "slot": "bottom"
+     }
+    },
+    {
+     "id": "a2",
+     "kind": "switch",
+     "x": 360,
+     "y": 735,
+     "hostname": "a2-acc",
+     "ip": "10.1.99.12",
+     "ports": {
+      "copper": 48,
+      "sfp": 0,
+      "sfpPlus": 4,
+      "qsfp": 0
+     },
+     "stack": 2
+    },
+    {
+     "id": "a2ap0",
+     "kind": "ap",
+     "x": 325,
+     "y": 860,
+     "hostname": "a2-ap1",
+     "ip": "10.1.99.33",
+     "label": {
+      "slot": "bottom"
+     }
+    },
+    {
+     "id": "a2ap1",
+     "kind": "ap",
+     "x": 445,
+     "y": 860,
+     "hostname": "a2-ap2",
+     "ip": "10.1.99.34",
+     "label": {
+      "slot": "bottom"
+     }
+    },
+    {
+     "id": "a3",
+     "kind": "switch",
+     "x": 610,
+     "y": 735,
+     "hostname": "a3-acc",
+     "ip": "10.1.99.13",
+     "ports": {
+      "copper": 48,
+      "sfp": 0,
+      "sfpPlus": 4,
+      "qsfp": 0
+     },
+     "stack": 2
+    },
+    {
+     "id": "a3ap0",
+     "kind": "ap",
+     "x": 575,
+     "y": 860,
+     "hostname": "a3-ap1",
+     "ip": "10.1.99.35",
+     "label": {
+      "slot": "bottom"
+     }
+    },
+    {
+     "id": "a3ap1",
+     "kind": "ap",
+     "x": 695,
+     "y": 860,
+     "hostname": "a3-ap2",
+     "ip": "10.1.99.36",
+     "label": {
+      "slot": "bottom"
+     }
+    },
+    {
+     "id": "bdist",
+     "kind": "l3",
+     "x": 1070,
+     "y": 550,
+     "hostname": "b-dist",
+     "ip": "10.2.99.1",
+     "ports": {
+      "copper": 0,
+      "sfp": 0,
+      "sfpPlus": 24,
+      "qsfp": 0,
+      "module": 4
+     },
+     "stack": 2
+    },
+    {
+     "id": "b1",
+     "kind": "switch",
+     "x": 950,
+     "y": 735,
+     "hostname": "b1-acc",
+     "ip": "10.2.99.11",
+     "ports": {
+      "copper": 48,
+      "sfp": 0,
+      "sfpPlus": 4,
+      "qsfp": 0
+     },
+     "stack": 4
+    },
+    {
+     "id": "b1ap0",
+     "kind": "ap",
+     "x": 915,
+     "y": 860,
+     "hostname": "b1-ap1",
+     "ip": "10.2.99.31",
+     "label": {
+      "slot": "bottom"
+     }
+    },
+    {
+     "id": "b1ap1",
+     "kind": "ap",
+     "x": 1035,
+     "y": 860,
+     "hostname": "b1-ap2",
+     "ip": "10.2.99.32",
+     "label": {
+      "slot": "bottom"
+     }
+    },
+    {
+     "id": "b2",
+     "kind": "switch",
+     "x": 1200,
+     "y": 735,
+     "hostname": "b2-acc",
+     "ip": "10.2.99.12",
+     "ports": {
+      "copper": 48,
+      "sfp": 0,
+      "sfpPlus": 4,
+      "qsfp": 0
+     },
+     "stack": 2
+    },
+    {
+     "id": "b2ap0",
+     "kind": "ap",
+     "x": 1165,
+     "y": 860,
+     "hostname": "b2-ap1",
+     "ip": "10.2.99.33",
+     "label": {
+      "slot": "bottom"
+     }
+    },
+    {
+     "id": "b2ap1",
+     "kind": "ap",
+     "x": 1285,
+     "y": 860,
+     "hostname": "b2-ap2",
+     "ip": "10.2.99.34",
+     "label": {
+      "slot": "bottom"
+     }
+    },
+    {
+     "id": "cdist",
+     "kind": "l3",
+     "x": 1660,
+     "y": 550,
+     "hostname": "c-dist",
+     "ip": "10.3.99.1",
+     "ports": {
+      "copper": 0,
+      "sfp": 0,
+      "sfpPlus": 24,
+      "qsfp": 0,
+      "module": 4
+     },
+     "stack": 2
+    },
+    {
+     "id": "c1",
+     "kind": "switch",
+     "x": 1540,
+     "y": 735,
+     "hostname": "c1-acc",
+     "ip": "10.3.99.11",
+     "ports": {
+      "copper": 48,
+      "sfp": 0,
+      "sfpPlus": 4,
+      "qsfp": 0
+     },
+     "stack": 2
+    },
+    {
+     "id": "c1ap0",
+     "kind": "ap",
+     "x": 1505,
+     "y": 860,
+     "hostname": "c1-ap1",
+     "ip": "10.3.99.31",
+     "label": {
+      "slot": "bottom"
+     }
+    },
+    {
+     "id": "c1ap1",
+     "kind": "ap",
+     "x": 1625,
+     "y": 860,
+     "hostname": "c1-ap2",
+     "ip": "10.3.99.32",
+     "label": {
+      "slot": "bottom"
+     }
+    },
+    {
+     "id": "c2",
+     "kind": "switch",
+     "x": 1790,
+     "y": 735,
+     "hostname": "c2-acc",
+     "ip": "10.3.99.12",
+     "ports": {
+      "copper": 48,
+      "sfp": 0,
+      "sfpPlus": 4,
+      "qsfp": 0
+     },
+     "stack": 2
+    },
+    {
+     "id": "c2ap0",
+     "kind": "ap",
+     "x": 1755,
+     "y": 860,
+     "hostname": "c2-ap1",
+     "ip": "10.3.99.33",
+     "label": {
+      "slot": "bottom"
+     }
+    },
+    {
+     "id": "c2ap1",
+     "kind": "ap",
+     "x": 1875,
+     "y": 860,
+     "hostname": "c2-ap2",
+     "ip": "10.3.99.34",
+     "label": {
+      "slot": "bottom"
+     }
+    }
+   ],
+   "links": [
+    {
+     "id": "l0",
+     "a": "isp0",
+     "b": "fw0",
+     "aPort": "Handoff",
+     "bPort": "Gi0/0/0",
+     "mode": "routed",
+     "vlans": [],
+     "cable": "copper",
+     "speed": "1g",
+     "subnet": "203.0.113.0/29"
+    },
+    {
+     "id": "l1",
+     "a": "isp1",
+     "b": "fw1",
+     "aPort": "Handoff",
+     "bPort": "Gi0/0/0",
+     "mode": "routed",
+     "vlans": [],
+     "cable": "copper",
+     "speed": "1g",
+     "subnet": "203.0.113.8/29"
+    },
+    {
+     "id": "l2",
+     "a": "fw0",
+     "b": "core",
+     "aPort": "Te0/2/0",
+     "bPort": "Te1/0/1",
+     "mode": "routed",
+     "vlans": [],
+     "cable": "om34",
+     "speed": "10g",
+     "subnet": "10.255.0.0/30"
+    },
+    {
+     "id": "l3",
+     "a": "fw1",
+     "b": "core",
+     "aPort": "Te0/2/0",
+     "bPort": "Te2/0/1",
+     "mode": "routed",
+     "vlans": [],
+     "cable": "om34",
+     "speed": "10g",
+     "subnet": "10.255.0.4/30"
+    },
+    {
+     "id": "l4",
+     "a": "core",
+     "b": "wlc",
+     "aPort": "Te1/0/2",
+     "bPort": "Te1/1/1",
+     "mode": "trunk",
+     "vlans": [
+      10,
+      20,
+      50,
+      99
+     ],
+     "cable": "om34",
+     "speed": "10g"
+    },
+    {
+     "id": "l5",
+     "a": "core",
+     "b": "adist",
+     "aPort": "Te1/0/3",
+     "bPort": "Te1/1/1",
+     "mode": "routed",
+     "vlans": [],
+     "cable": "om34",
+     "speed": "10g",
+     "subnet": "10.255.1.0/30"
+    },
+    {
+     "id": "l6",
+     "a": "core",
+     "b": "adist",
+     "aPort": "Te2/0/3",
+     "bPort": "Te2/1/1",
+     "mode": "routed",
+     "vlans": [],
+     "cable": "om34",
+     "speed": "10g",
+     "subnet": "10.255.1.4/30"
+    },
+    {
+     "id": "l7",
+     "a": "adist",
+     "b": "a1",
+     "aPort": "Te1/0/1",
+     "bPort": "Te1/1/1",
+     "mode": "trunk",
+     "vlans": [
+      10,
+      20,
+      50,
+      99
+     ],
+     "cable": "om34",
+     "speed": "10g"
+    },
+    {
+     "id": "l8",
+     "a": "a1",
+     "b": "a1ap0",
+     "aPort": "Gi1/0/1",
+     "bPort": "eth0",
+     "mode": "trunk",
+     "vlans": [
+      10,
+      50,
+      99
+     ],
+     "cable": "copper",
+     "speed": "1g"
+    },
+    {
+     "id": "l9",
+     "a": "a1",
+     "b": "a1ap1",
+     "aPort": "Gi3/0/1",
+     "bPort": "eth0",
+     "mode": "trunk",
+     "vlans": [
+      10,
+      50,
+      99
+     ],
+     "cable": "copper",
+     "speed": "1g"
+    },
+    {
+     "id": "l10",
+     "a": "adist",
+     "b": "a2",
+     "aPort": "Te2/0/2",
+     "bPort": "Te1/1/1",
+     "mode": "trunk",
+     "vlans": [
+      10,
+      20,
+      50,
+      99
+     ],
+     "cable": "om34",
+     "speed": "10g"
+    },
+    {
+     "id": "l11",
+     "a": "a2",
+     "b": "a2ap0",
+     "aPort": "Gi1/0/1",
+     "bPort": "eth0",
+     "mode": "trunk",
+     "vlans": [
+      10,
+      50,
+      99
+     ],
+     "cable": "copper",
+     "speed": "1g"
+    },
+    {
+     "id": "l12",
+     "a": "a2",
+     "b": "a2ap1",
+     "aPort": "Gi2/0/1",
+     "bPort": "eth0",
+     "mode": "trunk",
+     "vlans": [
+      10,
+      50,
+      99
+     ],
+     "cable": "copper",
+     "speed": "1g"
+    },
+    {
+     "id": "l13",
+     "a": "adist",
+     "b": "a3",
+     "aPort": "Te1/0/3",
+     "bPort": "Te1/1/1",
+     "mode": "trunk",
+     "vlans": [
+      10,
+      20,
+      50,
+      99
+     ],
+     "cable": "om34",
+     "speed": "10g"
+    },
+    {
+     "id": "l14",
+     "a": "a3",
+     "b": "a3ap0",
+     "aPort": "Gi1/0/1",
+     "bPort": "eth0",
+     "mode": "trunk",
+     "vlans": [
+      10,
+      50,
+      99
+     ],
+     "cable": "copper",
+     "speed": "1g"
+    },
+    {
+     "id": "l15",
+     "a": "a3",
+     "b": "a3ap1",
+     "aPort": "Gi2/0/1",
+     "bPort": "eth0",
+     "mode": "trunk",
+     "vlans": [
+      10,
+      50,
+      99
+     ],
+     "cable": "copper",
+     "speed": "1g"
+    },
+    {
+     "id": "l16",
+     "a": "core",
+     "b": "bdist",
+     "aPort": "Te1/0/4",
+     "bPort": "Te1/1/1",
+     "mode": "routed",
+     "vlans": [],
+     "cable": "sm",
+     "speed": "10g",
+     "subnet": "10.255.2.0/30"
+    },
+    {
+     "id": "l17",
+     "a": "core",
+     "b": "bdist",
+     "aPort": "Te2/0/4",
+     "bPort": "Te2/1/1",
+     "mode": "routed",
+     "vlans": [],
+     "cable": "sm",
+     "speed": "10g",
+     "subnet": "10.255.2.4/30"
+    },
+    {
+     "id": "l18",
+     "a": "bdist",
+     "b": "b1",
+     "aPort": "Te1/0/1",
+     "bPort": "Te1/1/1",
+     "mode": "trunk",
+     "vlans": [
+      10,
+      20,
+      50,
+      99
+     ],
+     "cable": "om34",
+     "speed": "10g"
+    },
+    {
+     "id": "l19",
+     "a": "b1",
+     "b": "b1ap0",
+     "aPort": "Gi1/0/1",
+     "bPort": "eth0",
+     "mode": "trunk",
+     "vlans": [
+      10,
+      50,
+      99
+     ],
+     "cable": "copper",
+     "speed": "1g"
+    },
+    {
+     "id": "l20",
+     "a": "b1",
+     "b": "b1ap1",
+     "aPort": "Gi4/0/1",
+     "bPort": "eth0",
+     "mode": "trunk",
+     "vlans": [
+      10,
+      50,
+      99
+     ],
+     "cable": "copper",
+     "speed": "1g"
+    },
+    {
+     "id": "l21",
+     "a": "bdist",
+     "b": "b2",
+     "aPort": "Te2/0/2",
+     "bPort": "Te1/1/1",
+     "mode": "trunk",
+     "vlans": [
+      10,
+      20,
+      50,
+      99
+     ],
+     "cable": "om34",
+     "speed": "10g"
+    },
+    {
+     "id": "l22",
+     "a": "b2",
+     "b": "b2ap0",
+     "aPort": "Gi1/0/1",
+     "bPort": "eth0",
+     "mode": "trunk",
+     "vlans": [
+      10,
+      50,
+      99
+     ],
+     "cable": "copper",
+     "speed": "1g"
+    },
+    {
+     "id": "l23",
+     "a": "b2",
+     "b": "b2ap1",
+     "aPort": "Gi2/0/1",
+     "bPort": "eth0",
+     "mode": "trunk",
+     "vlans": [
+      10,
+      50,
+      99
+     ],
+     "cable": "copper",
+     "speed": "1g"
+    },
+    {
+     "id": "l24",
+     "a": "core",
+     "b": "cdist",
+     "aPort": "Te1/0/5",
+     "bPort": "Te1/1/1",
+     "mode": "routed",
+     "vlans": [],
+     "cable": "sm",
+     "speed": "10g",
+     "subnet": "10.255.3.0/30"
+    },
+    {
+     "id": "l25",
+     "a": "core",
+     "b": "cdist",
+     "aPort": "Te2/0/5",
+     "bPort": "Te2/1/1",
+     "mode": "routed",
+     "vlans": [],
+     "cable": "sm",
+     "speed": "10g",
+     "subnet": "10.255.3.4/30"
+    },
+    {
+     "id": "l26",
+     "a": "cdist",
+     "b": "c1",
+     "aPort": "Te1/0/1",
+     "bPort": "Te1/1/1",
+     "mode": "trunk",
+     "vlans": [
+      10,
+      20,
+      50,
+      99
+     ],
+     "cable": "om34",
+     "speed": "10g"
+    },
+    {
+     "id": "l27",
+     "a": "c1",
+     "b": "c1ap0",
+     "aPort": "Gi1/0/1",
+     "bPort": "eth0",
+     "mode": "trunk",
+     "vlans": [
+      10,
+      50,
+      99
+     ],
+     "cable": "copper",
+     "speed": "1g"
+    },
+    {
+     "id": "l28",
+     "a": "c1",
+     "b": "c1ap1",
+     "aPort": "Gi2/0/1",
+     "bPort": "eth0",
+     "mode": "trunk",
+     "vlans": [
+      10,
+      50,
+      99
+     ],
+     "cable": "copper",
+     "speed": "1g"
+    },
+    {
+     "id": "l29",
+     "a": "cdist",
+     "b": "c2",
+     "aPort": "Te2/0/2",
+     "bPort": "Te1/1/1",
+     "mode": "trunk",
+     "vlans": [
+      10,
+      20,
+      50,
+      99
+     ],
+     "cable": "om34",
+     "speed": "10g"
+    },
+    {
+     "id": "l30",
+     "a": "c2",
+     "b": "c2ap0",
+     "aPort": "Gi1/0/1",
+     "bPort": "eth0",
+     "mode": "trunk",
+     "vlans": [
+      10,
+      50,
+      99
+     ],
+     "cable": "copper",
+     "speed": "1g"
+    },
+    {
+     "id": "l31",
+     "a": "c2",
+     "b": "c2ap1",
+     "aPort": "Gi2/0/1",
+     "bPort": "eth0",
+     "mode": "trunk",
+     "vlans": [
+      10,
+      50,
+      99
+     ],
+     "cable": "copper",
+     "speed": "1g"
+    }
+   ],
+   "bundles": [],
+   "items": [
+    {
+     "type": "zone",
+     "id": "z0",
+     "x": 605,
+     "y": 250,
+     "w": 760,
+     "h": 160,
+     "text": "MDF \u00b7 Building A",
+     "color": "#A594D6"
+    },
+    {
+     "type": "zone",
+     "id": "z1",
+     "x": 0,
+     "y": 450,
+     "w": 790,
+     "h": 500,
+     "text": "Building A",
+     "color": "#7FA6DB"
+    },
+    {
+     "type": "zone",
+     "id": "z2",
+     "x": 28,
+     "y": 650,
+     "w": 234,
+     "h": 280,
+     "text": "Floor 1 \u00b7 IDF",
+     "color": "#7FA6DB"
+    },
+    {
+     "type": "zone",
+     "id": "z3",
+     "x": 278,
+     "y": 650,
+     "w": 234,
+     "h": 280,
+     "text": "Floor 2 \u00b7 IDF",
+     "color": "#7FA6DB"
+    },
+    {
+     "type": "zone",
+     "id": "z4",
+     "x": 528,
+     "y": 650,
+     "w": 234,
+     "h": 280,
+     "text": "Floor 3 \u00b7 IDF",
+     "color": "#7FA6DB"
+    },
+    {
+     "type": "zone",
+     "id": "z5",
+     "x": 840,
+     "y": 450,
+     "w": 540,
+     "h": 500,
+     "text": "Building B",
+     "color": "#9CC57E"
+    },
+    {
+     "type": "zone",
+     "id": "z6",
+     "x": 868,
+     "y": 650,
+     "w": 234,
+     "h": 280,
+     "text": "Floor 1 \u00b7 IDF",
+     "color": "#9CC57E"
+    },
+    {
+     "type": "zone",
+     "id": "z7",
+     "x": 1118,
+     "y": 650,
+     "w": 234,
+     "h": 280,
+     "text": "Floor 2 \u00b7 IDF",
+     "color": "#9CC57E"
+    },
+    {
+     "type": "zone",
+     "id": "z8",
+     "x": 1430,
+     "y": 450,
+     "w": 540,
+     "h": 500,
+     "text": "Building C",
+     "color": "#DDB070"
+    },
+    {
+     "type": "zone",
+     "id": "z9",
+     "x": 1458,
+     "y": 650,
+     "w": 234,
+     "h": 280,
+     "text": "Floor 1 \u00b7 IDF",
+     "color": "#DDB070"
+    },
+    {
+     "type": "zone",
+     "id": "z10",
+     "x": 1708,
+     "y": 650,
+     "w": 234,
+     "h": 280,
+     "text": "Floor 2 \u00b7 IDF",
+     "color": "#DDB070"
+    }
+   ]
+  }
+ ]
+}

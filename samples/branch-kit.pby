@@ -1,0 +1,705 @@
+{
+  "version": 2,
+  "name": "Branch kit (A4 portrait)",
+  "vlans": [
+    {
+      "id": 10,
+      "name": "Users",
+      "color": "#7FA6DB"
+    },
+    {
+      "id": 20,
+      "name": "Voice",
+      "color": "#A594D6"
+    },
+    {
+      "id": 30,
+      "name": "IoT",
+      "color": "#DDB070"
+    },
+    {
+      "id": 40,
+      "name": "Servers",
+      "color": "#D695B4"
+    },
+    {
+      "id": 50,
+      "name": "Guest",
+      "color": "#9CC57E"
+    },
+    {
+      "id": 99,
+      "name": "Mgmt",
+      "color": "#5FB0B4"
+    },
+    {
+      "id": 100,
+      "name": "vMotion",
+      "color": "#E0A07E"
+    },
+    {
+      "id": 110,
+      "name": "Storage",
+      "color": "#BC98D4"
+    }
+  ],
+  "background": "dots",
+  "gridSize": 22,
+  "autoBundle": {
+    "on": false,
+    "at": 5
+  },
+  "cableStyle": "orth",
+  "activePage": "page_1",
+  "pages": [
+    {
+      "id": "page_1",
+      "name": "Branch",
+      "devices": [
+        {
+          "id": "dev_v1lgxzt",
+          "kind": "cloud",
+          "x": 132,
+          "y": -154,
+          "hostname": "inet-br-d",
+          "ip": "192.0.2.9",
+          "circuit": {
+            "provider": "Cox",
+            "circuitId": "COX-11873",
+            "type": "",
+            "bandwidth": "300 Mbps",
+            "publicIp": "",
+            "handoff": "",
+            "support": ""
+          }
+        },
+        {
+          "id": "dev_0twfraj",
+          "kind": "router",
+          "x": 132,
+          "y": 132,
+          "hostname": "br-d-rtr-01",
+          "ip": "10.4.99.1",
+          "ports": {
+            "copper": 4,
+            "sfp": 0,
+            "sfpPlus": 2,
+            "qsfp": 0
+          }
+        },
+        {
+          "id": "dev_o8nmmid",
+          "kind": "firewall",
+          "x": 330,
+          "y": 132,
+          "hostname": "br-d-fw-01",
+          "ip": "10.4.99.2",
+          "ports": {
+            "copper": 8,
+            "sfp": 0,
+            "sfpPlus": 2,
+            "qsfp": 0
+          }
+        },
+        {
+          "id": "dev_ybfkxum",
+          "kind": "voicegw",
+          "x": 528,
+          "y": 132,
+          "hostname": "br-d-vgw-01",
+          "ip": "10.4.99.5",
+          "ports": {
+            "copper": 2,
+            "sfp": 0,
+            "sfpPlus": 0,
+            "qsfp": 0
+          }
+        },
+        {
+          "id": "dev_ymrpdhg",
+          "kind": "switch",
+          "x": 330,
+          "y": 264,
+          "hostname": "br-d-sw-01",
+          "ip": "10.4.99.3",
+          "ports": {
+            "copper": 24,
+            "sfp": 0,
+            "sfpPlus": 4,
+            "qsfp": 0
+          }
+        },
+        {
+          "id": "dev_4vh37hd",
+          "kind": "phone",
+          "x": 110,
+          "y": 528,
+          "hostname": "br-d-phone-1",
+          "ip": ""
+        },
+        {
+          "id": "dev_svuc5cf",
+          "kind": "endpoint",
+          "x": 110,
+          "y": 682,
+          "hostname": "br-d-pc-1",
+          "ip": ""
+        },
+        {
+          "id": "dev_383xgea",
+          "kind": "phone",
+          "x": 242,
+          "y": 528,
+          "hostname": "br-d-phone-2",
+          "ip": ""
+        },
+        {
+          "id": "dev_aq22tkc",
+          "kind": "endpoint",
+          "x": 242,
+          "y": 682,
+          "hostname": "br-d-pc-2",
+          "ip": ""
+        },
+        {
+          "id": "dev_rk1nnbh",
+          "kind": "printer",
+          "x": 154,
+          "y": 858,
+          "hostname": "br-d-prn-01",
+          "ip": ""
+        },
+        {
+          "id": "dev_grtbl4s",
+          "kind": "phone",
+          "x": 462,
+          "y": 528,
+          "hostname": "br-d-phone-3",
+          "ip": ""
+        },
+        {
+          "id": "dev_iqofim1",
+          "kind": "endpoint",
+          "x": 462,
+          "y": 682,
+          "hostname": "br-d-pc-3",
+          "ip": ""
+        },
+        {
+          "id": "dev_0hlcr7z",
+          "kind": "phone",
+          "x": 594,
+          "y": 528,
+          "hostname": "br-d-phone-4",
+          "ip": ""
+        },
+        {
+          "id": "dev_9kr71ma",
+          "kind": "endpoint",
+          "x": 594,
+          "y": 682,
+          "hostname": "br-d-pc-4",
+          "ip": ""
+        },
+        {
+          "id": "dev_pmwf1j3",
+          "kind": "camera",
+          "x": 462,
+          "y": 858,
+          "hostname": "br-d-cam-01",
+          "ip": ""
+        },
+        {
+          "id": "dev_aym2sub",
+          "kind": "ap",
+          "x": 594,
+          "y": 858,
+          "hostname": "br-d-ap-01",
+          "ip": ""
+        }
+      ],
+      "links": [
+        {
+          "id": "lnk_01ex261",
+          "a": "dev_v1lgxzt",
+          "b": "dev_0twfraj",
+          "aPort": "Handoff",
+          "bPort": "Gi0/0/0",
+          "mode": "routed",
+          "vlans": [],
+          "cable": "copper",
+          "speed": "1g",
+          "subnet": "192.0.2.8/30",
+          "aIp": "192.0.2.9",
+          "bIp": "192.0.2.10"
+        },
+        {
+          "id": "lnk_8kv9xr7",
+          "a": "dev_0twfraj",
+          "b": "dev_o8nmmid",
+          "aPort": "Gi0/0/1",
+          "bPort": "Gi0/0/0",
+          "mode": "routed",
+          "vlans": [],
+          "cable": "copper",
+          "speed": "1g",
+          "subnet": "10.4.255.0/31",
+          "aIp": "10.4.255.0",
+          "bIp": "10.4.255.1"
+        },
+        {
+          "id": "lnk_1bym5b7",
+          "a": "dev_o8nmmid",
+          "b": "dev_ymrpdhg",
+          "aPort": "Gi0/0/1",
+          "bPort": "Gi1/0/1",
+          "mode": "trunk",
+          "vlans": [
+            10,
+            20,
+            30,
+            50,
+            99
+          ],
+          "cable": "copper",
+          "speed": "1g"
+        },
+        {
+          "id": "lnk_p0dgt1k",
+          "a": "dev_0twfraj",
+          "b": "dev_ybfkxum",
+          "aPort": "Gi0/0/2",
+          "bPort": "Gi0/0/0",
+          "mode": "access",
+          "vlans": [
+            20
+          ],
+          "cable": "copper",
+          "speed": "1g"
+        },
+        {
+          "id": "lnk_fe1d5l1",
+          "a": "dev_ymrpdhg",
+          "b": "dev_4vh37hd",
+          "aPort": "Gi1/0/2",
+          "bPort": "SW",
+          "mode": "access",
+          "vlans": [
+            10
+          ],
+          "voiceVlan": 20,
+          "cable": "copper",
+          "speed": "1g"
+        },
+        {
+          "id": "lnk_u77chmx",
+          "a": "dev_4vh37hd",
+          "b": "dev_svuc5cf",
+          "aPort": "PC",
+          "bPort": "eth0",
+          "mode": "access",
+          "vlans": [
+            10
+          ],
+          "cable": "copper",
+          "speed": "1g"
+        },
+        {
+          "id": "lnk_r8zjnph",
+          "a": "dev_ymrpdhg",
+          "b": "dev_383xgea",
+          "aPort": "Gi1/0/3",
+          "bPort": "SW",
+          "mode": "access",
+          "vlans": [
+            10
+          ],
+          "voiceVlan": 20,
+          "cable": "copper",
+          "speed": "1g"
+        },
+        {
+          "id": "lnk_q09j7fs",
+          "a": "dev_383xgea",
+          "b": "dev_aq22tkc",
+          "aPort": "PC",
+          "bPort": "eth0",
+          "mode": "access",
+          "vlans": [
+            10
+          ],
+          "cable": "copper",
+          "speed": "1g"
+        },
+        {
+          "id": "lnk_f5a62fz",
+          "a": "dev_ymrpdhg",
+          "b": "dev_rk1nnbh",
+          "aPort": "Gi1/0/4",
+          "bPort": "eth0",
+          "mode": "access",
+          "vlans": [
+            10
+          ],
+          "cable": "copper",
+          "speed": "1g"
+        },
+        {
+          "id": "lnk_xwwffeg",
+          "a": "dev_ymrpdhg",
+          "b": "dev_grtbl4s",
+          "aPort": "Gi1/0/5",
+          "bPort": "SW",
+          "mode": "access",
+          "vlans": [
+            10
+          ],
+          "voiceVlan": 20,
+          "cable": "copper",
+          "speed": "1g"
+        },
+        {
+          "id": "lnk_r2mjzav",
+          "a": "dev_grtbl4s",
+          "b": "dev_iqofim1",
+          "aPort": "PC",
+          "bPort": "eth0",
+          "mode": "access",
+          "vlans": [
+            10
+          ],
+          "cable": "copper",
+          "speed": "1g"
+        },
+        {
+          "id": "lnk_pq8cos4",
+          "a": "dev_ymrpdhg",
+          "b": "dev_0hlcr7z",
+          "aPort": "Gi1/0/6",
+          "bPort": "SW",
+          "mode": "access",
+          "vlans": [
+            10
+          ],
+          "voiceVlan": 20,
+          "cable": "copper",
+          "speed": "1g"
+        },
+        {
+          "id": "lnk_2bqrl4x",
+          "a": "dev_0hlcr7z",
+          "b": "dev_9kr71ma",
+          "aPort": "PC",
+          "bPort": "eth0",
+          "mode": "access",
+          "vlans": [
+            10
+          ],
+          "cable": "copper",
+          "speed": "1g"
+        },
+        {
+          "id": "lnk_o7r0bwb",
+          "a": "dev_ymrpdhg",
+          "b": "dev_pmwf1j3",
+          "aPort": "Gi1/0/7",
+          "bPort": "eth0",
+          "mode": "access",
+          "vlans": [
+            30
+          ],
+          "cable": "copper",
+          "speed": "1g"
+        },
+        {
+          "id": "lnk_sllc7uv",
+          "a": "dev_ymrpdhg",
+          "b": "dev_aym2sub",
+          "aPort": "Gi1/0/8",
+          "bPort": "eth0",
+          "mode": "trunk",
+          "vlans": [
+            10,
+            50,
+            99
+          ],
+          "cable": "copper",
+          "speed": "1g"
+        }
+      ],
+      "bundles": [],
+      "items": [
+        {
+          "type": "zone",
+          "x": 0,
+          "y": 0,
+          "w": 726,
+          "h": 1012,
+          "text": "Branch D · Mesa",
+          "color": "#5FB0B4",
+          "id": "zone_1qv3327"
+        },
+        {
+          "type": "zone",
+          "x": 22,
+          "y": 44,
+          "w": 682,
+          "h": 286,
+          "text": "Network closet",
+          "color": "#94A0B0",
+          "id": "zone_le0vtnb"
+        },
+        {
+          "type": "zone",
+          "x": 22,
+          "y": 374,
+          "w": 330,
+          "h": 616,
+          "text": "Front office",
+          "color": "#DDB070",
+          "id": "zone_n456zp2"
+        },
+        {
+          "type": "zone",
+          "x": 374,
+          "y": 374,
+          "w": 330,
+          "h": 616,
+          "text": "Back office",
+          "color": "#BC98D4",
+          "id": "zone_161fh27"
+        },
+        {
+          "type": "shape",
+          "shape": "circle",
+          "x": 418,
+          "y": 814,
+          "w": 110,
+          "h": 110,
+          "dash": true,
+          "color": "#DC94A0",
+          "text": "PoE budget",
+          "id": "shape_ttodyqg"
+        },
+        {
+          "type": "note",
+          "x": 0,
+          "y": 1034,
+          "w": 726,
+          "h": 40,
+          "text": "Phones daisy-chain the PCs: SW port up to the switch, PC port down to the desk.",
+          "align": "center",
+          "bg": "tint",
+          "bgColor": "#5FB0B4",
+          "id": "note_vwn0zwi"
+        },
+        {
+          "type": "note",
+          "x": 374,
+          "y": 66,
+          "w": 308,
+          "h": 40,
+          "text": "Router + firewall + voice GW share one 1U shelf",
+          "size": "s",
+          "align": "right",
+          "id": "note_h4exw5n"
+        }
+      ],
+      "paper": {
+        "on": true,
+        "size": "a4",
+        "orient": "portrait",
+        "scale": 0.8,
+        "x": -133,
+        "y": -265
+      }
+    },
+    {
+      "id": "page_xoeboqs",
+      "name": "Floor plan (canvas)",
+      "devices": [
+        {
+          "id": "dev_4jlo46z",
+          "kind": "switch",
+          "x": 814,
+          "y": 132,
+          "hostname": "br-d-sw-01",
+          "ip": "10.4.99.3",
+          "ports": {
+            "copper": 24,
+            "sfp": 0,
+            "sfpPlus": 4,
+            "qsfp": 0
+          }
+        },
+        {
+          "id": "dev_46cpjde",
+          "kind": "ap",
+          "x": 176,
+          "y": 220,
+          "hostname": "ap-lobby",
+          "ip": "10.4.99.21"
+        },
+        {
+          "id": "dev_8m0gyeg",
+          "kind": "ap",
+          "x": 484,
+          "y": 220,
+          "hostname": "ap-conf",
+          "ip": "10.4.99.22"
+        },
+        {
+          "id": "dev_b2mx6nd",
+          "kind": "ap",
+          "x": 330,
+          "y": 462,
+          "hostname": "ap-office",
+          "ip": "10.4.99.23"
+        },
+        {
+          "id": "dev_g1a7fl1",
+          "kind": "ap",
+          "x": 814,
+          "y": 462,
+          "hostname": "ap-break",
+          "ip": "10.4.99.24"
+        }
+      ],
+      "links": [
+        {
+          "id": "lnk_6tkgkam",
+          "a": "dev_4jlo46z",
+          "b": "dev_46cpjde",
+          "aPort": "Gi1/0/1",
+          "bPort": "eth0",
+          "mode": "trunk",
+          "vlans": [
+            10,
+            50,
+            99
+          ],
+          "cable": "copper",
+          "speed": "1g"
+        },
+        {
+          "id": "lnk_cvizkjq",
+          "a": "dev_4jlo46z",
+          "b": "dev_8m0gyeg",
+          "aPort": "Gi1/0/2",
+          "bPort": "eth0",
+          "mode": "trunk",
+          "vlans": [
+            10,
+            50,
+            99
+          ],
+          "cable": "copper",
+          "speed": "1g"
+        },
+        {
+          "id": "lnk_y0j6nll",
+          "a": "dev_4jlo46z",
+          "b": "dev_b2mx6nd",
+          "aPort": "Gi1/0/3",
+          "bPort": "eth0",
+          "mode": "trunk",
+          "vlans": [
+            10,
+            50,
+            99
+          ],
+          "cable": "copper",
+          "speed": "1g"
+        },
+        {
+          "id": "lnk_07otz37",
+          "a": "dev_4jlo46z",
+          "b": "dev_g1a7fl1",
+          "aPort": "Gi1/0/4",
+          "bPort": "eth0",
+          "mode": "trunk",
+          "vlans": [
+            10,
+            50,
+            99
+          ],
+          "cable": "copper",
+          "speed": "1g"
+        }
+      ],
+      "bundles": [],
+      "items": [
+        {
+          "type": "zone",
+          "x": 0,
+          "y": 0,
+          "w": 990,
+          "h": 616,
+          "text": "Floor 1",
+          "color": "#94A0B0",
+          "id": "zone_d8pgz1u"
+        },
+        {
+          "type": "zone",
+          "x": 22,
+          "y": 44,
+          "w": 286,
+          "h": 264,
+          "text": "Lobby",
+          "color": "#DDB070",
+          "id": "zone_63qgww8"
+        },
+        {
+          "type": "zone",
+          "x": 330,
+          "y": 44,
+          "w": 308,
+          "h": 264,
+          "text": "Conference",
+          "color": "#7FA6DB",
+          "id": "zone_p7ao6c3"
+        },
+        {
+          "type": "zone",
+          "x": 660,
+          "y": 44,
+          "w": 308,
+          "h": 264,
+          "text": "Closet",
+          "color": "#DC94A0",
+          "id": "zone_756d97t"
+        },
+        {
+          "type": "zone",
+          "x": 22,
+          "y": 330,
+          "w": 616,
+          "h": 264,
+          "text": "Open office",
+          "color": "#9CC57E",
+          "id": "zone_2j4mbjb"
+        },
+        {
+          "type": "zone",
+          "x": 660,
+          "y": 330,
+          "w": 308,
+          "h": 264,
+          "text": "Break room",
+          "color": "#BC98D4",
+          "id": "zone_xejn5li"
+        },
+        {
+          "type": "note",
+          "x": 22,
+          "y": 638,
+          "w": 400,
+          "h": 40,
+          "text": "Ceiling APs, PoE+ from the closet switch",
+          "size": "s",
+          "id": "note_mja952c"
+        }
+      ]
+    }
+  ]
+}

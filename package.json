@@ -1,0 +1,31 @@
+{
+  "name": "patchbay",
+  "private": true,
+  "version": "1.0.0",
+  "description": "A lean network topology drawing app with fluid gradient connectors.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "build:single": "tsc --noEmit && vite build --mode single",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "build:site": "npm run build && npm run build:single && cp release/patchbay.html dist/patchbay.html"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "^5.9.0",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0"
+  },
+  "license": "GPL-3.0-only"
+}
