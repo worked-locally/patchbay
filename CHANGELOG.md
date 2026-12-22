@@ -2,6 +2,11 @@
 
 All notable changes to Patchbay. Versions follow [Semantic Versioning](https://semver.org).
 
+## [1.1.1] - 2026-12-22
+
+### Added
+- A GitHub link in the top bar, before the zoom controls.
+
 ## [1.1.0] - 2026-12-22
 
 ### Added
