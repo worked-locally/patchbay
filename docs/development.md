@@ -30,3 +30,7 @@ src/
 ## Stack
 
 TypeScript, React 19, Vite, Zustand, Vitest. The canvas is plain SVG, no diagram library, so connectors, labels and export match the design exactly.
+
+## Releasing
+
+Run `npm run build:single` and copy `release/patchbay.html` to `download/`.

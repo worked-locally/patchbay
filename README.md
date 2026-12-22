@@ -9,7 +9,7 @@ Version **1.0.0** · [Changelog](CHANGELOG.md)
 ## Use it
 
 - **Online:** [patchbay.winsquare.dev](https://patchbay.winsquare.dev)
-- **Offline:** [download patchbay.html](https://github.com/worked-locally/patchbay/releases/latest/download/patchbay.html) and double-click it. No install, server or internet. The same file is at [patchbay.winsquare.dev/patchbay.html](https://patchbay.winsquare.dev/patchbay.html).
+- **Offline:** get [download/patchbay.html](download/patchbay.html) (use the download button at the top right of that page) and double-click it. No install, server or internet. The same file is at [patchbay.winsquare.dev/patchbay.html](https://patchbay.winsquare.dev/patchbay.html).
 
 Nothing you draw is uploaded.
 
